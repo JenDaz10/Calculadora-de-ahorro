@@ -1,7 +1,5 @@
-// 🔹 Guardaremos cada gasto como { nombre, monto }
 let listaGastos = [];
 
-// Elementos del DOM
 const totalGastosSpan = document.getElementById('totalGastos');
 const gastosListaDiv = document.getElementById('gastos-lista');
 
@@ -14,7 +12,6 @@ function renderGastos() {
     const p = document.createElement('p');
     p.textContent = `${gasto.nombre}: $${gasto.monto.toLocaleString()} `;
 
-    // Botón Editar
     const btnEditar = document.createElement('button');
     btnEditar.textContent = 'Editar';
     btnEditar.addEventListener('click', () => {
@@ -28,7 +25,6 @@ function renderGastos() {
       renderGastos(); // volver a mostrar la lista y recalcular total
     });
 
-    // Botón Eliminar
     const btnEliminar = document.createElement('button');
     btnEliminar.textContent = 'Eliminar';
     btnEliminar.addEventListener('click', () => {
@@ -42,17 +38,15 @@ function renderGastos() {
   });
 }
 
-// 🔹 Agregar gasto al array
 document.getElementById('agregarGasto').addEventListener('click', () => {
   const nombre = document.getElementById('nombreGasto').value.trim();
   const monto = parseInt(document.getElementById('montoGasto').value);
 
   if (!nombre || isNaN(monto) || monto <= 0) return;
 
-  listaGastos.push({ nombre, monto }); // Guardar en el array
-  renderGastos();                       // Recalcular y mostrar
+  listaGastos.push({ nombre, monto });
+  renderGastos();                       
 
-  // Limpiar inputs
   document.getElementById('nombreGasto').value = '';
   document.getElementById('montoGasto').value = '';
 });
@@ -61,7 +55,6 @@ document.getElementById('terminarGastos').addEventListener('click', () => {
   alert('Ya no se agregarán más gastos. Continúa con los cálculos.');
 });
 
-// 🔹 Calcular resultados
 document.getElementById('calcular').addEventListener('click', () => {
   const presupuesto = parseInt(document.getElementById('presupuesto').value);
   const porcentaje = parseFloat(document.getElementById('porcentaje').value);
@@ -88,3 +81,4 @@ document.getElementById('calcular').addEventListener('click', () => {
 
   document.getElementById('resultado').innerHTML = resultado;
 });
+

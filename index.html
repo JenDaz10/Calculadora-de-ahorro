@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Ahorro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>💰 Calculadora de Ahorro</h1>
+
+  <section class="bloque">
+    <label for="presupuesto">Sueldo mensual ($):</label>
+    <input type="number" id="presupuesto" placeholder="Ej: 800000">
+  </section>
+
+  <section class="bloque">
+    <h2>Gastos</h2>
+    <div id="gastos-lista"></div>
+    <input type="text" id="nombreGasto" placeholder="Nombre del gasto">
+    <input type="number" id="montoGasto" placeholder="Monto ($)">
+    <button id="agregarGasto">Agregar gasto</button>
+    <button id="terminarGastos">Terminar gastos</button>
+    <p>Total gastos: $<span id="totalGastos">0</span></p>
+  </section>
+
+  <section class="bloque">
+    <label for="porcentaje">Porcentaje de ahorro (ej: 0.15 para 15%):</label>
+    <input type="number" step="0.01" id="porcentaje">
+  </section>
+
+  <section class="bloque">
+    <label for="meta">Meta de ahorro ($):</label>
+    <input type="number" id="meta">
+  </section>
+
+  <button id="calcular">Calcular</button>
+
+  <section id="resultado" class="bloque"></section>
+
+  <script src="index.js"></script>
+</body>
+</html>
